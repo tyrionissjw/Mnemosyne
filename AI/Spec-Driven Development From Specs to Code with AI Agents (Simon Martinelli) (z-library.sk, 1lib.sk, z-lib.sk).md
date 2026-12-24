@@ -1807,6 +1807,7 @@ Agent 比较 UC-012 的前后版本，识别到规则变化后，只更新受影
 > [!info] 建议复习原书图表：第 105–106 页 - Figure 6-2 Test Trophy
 > 语料中图注文字完整、图像未提取。图注原文要点：*"Static analysis at the base, a small layer of unit tests for pure logic, a large layer of integration tests for services and repositories, and a smaller layer of end-to-end tests at the top. The wide middle is intentional."* 核心结论：**把集成层做宽是刻意设计**，因为业务应用的有趣行为在 service 与数据库交互，而非孤立函数或浏览器里。
 
+![[Pasted image 20261224173641.png|395]]
 **按用例决定主测试类型（原文决策规则）**：
 
 | 用例形态 | 主测试 | 理由 |
@@ -1821,12 +1822,12 @@ Agent 比较 UC-012 的前后版本，识别到规则变化后，只更新受影
 
 位于 trophy **基座**，在任何测试运行前捕获问题：**即时、无需基础设施**。
 
-| 工具 | 作用 |
-|---|---|
-| SonarQube | 静态质量分析 |
-| Checkstyle | 代码风格 |
-| FindBugs | 缺陷模式 |
-| NullAway | 空值问题 |
+| 工具           | 作用                        |
+| ------------ | ------------------------- |
+| SonarQube    | 静态质量分析                    |
+| Checkstyle   | 代码风格                      |
+| FindBugs     | 缺陷模式                      |
+| NullAway     | 空值问题                      |
 | [[ArchUnit]] | 在 Spring Boot 项目里直接强制架构规则 |
 
 **ArchUnit 可强制的规则示例**：
@@ -1867,13 +1868,13 @@ class TaskServiceIT {
 
 [[端到端测试]]覆盖可观察 UI 行为。对 [[Vaadin]] 应用，两种工具各司其职：
 
-| 维度 | [[Browserless Testing]] | [[Playwright]] |
-|---|---|---|
-| 运行方式 | 无浏览器的 **headless server-side simulation**，直接操作服务端 component tree | 驱动**真实浏览器** |
-| 本质 | **不是浏览器测试** | 是浏览器测试 |
-| 速度 / 基础设施 | 快、稳定，任何 CI 都能跑，无需 display 配置 | 较慢，需要更多基础设施 |
-| 适用 | navigation、form validation、component state、完整用例流程 | rendered HTML、CSS、keyboard interaction、file downloads、依赖浏览器的行为 |
-| 数量 | Most (per use case) | Selective |
+| 维度        | [[Browserless Testing]]                                          | [[Playwright]]                                                 |
+| --------- | ---------------------------------------------------------------- | -------------------------------------------------------------- |
+| 运行方式      | 无浏览器的 **headless server-side simulation**，直接操作服务端 component tree | 驱动**真实浏览器**                                                    |
+| 本质        | **不是浏览器测试**                                                      | 是浏览器测试                                                         |
+| 速度 / 基础设施 | 快、稳定，任何 CI 都能跑，无需 display 配置                                     | 较慢，需要更多基础设施                                                    |
+| 适用        | navigation、form validation、component state、完整用例流程                | rendered HTML、CSS、keyboard interaction、file downloads、依赖浏览器的行为 |
+| 数量        | Most (per use case)                                              | Selective                                                      |
 
 > [!warning] 高频易错点
 > Browserless tests 是「从 UI 层到 DB 的完整用例测试」，但**不是 browser tests**。它把 E2E 的覆盖范围与接近集成测试的速度/可靠性结合起来。不要因为它叫「end-to-end」就以为需要浏览器。
