@@ -791,6 +791,7 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 59 页 - 需求 vs 规格对照示例
 > 该页为对照排版截图，语料无文字层；上下文是逐条标注需求例句中的模糊点，并给出 SHALL/MUST 写法的规格例句。核心结论：**用 RFC 2119 关键词 + 具体数值把模糊点锁死**。
 
+![[Pasted image 20261225121048.png|483]]
 #### 4.2 Spec 文件结构解剖（p60）
 
 **3 层结构（从宏观到微观递进）**
@@ -804,6 +805,8 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 60 页 - 图 4-1 Spec 文件的 3 层结构
 > 该图为图片，语料无文字层；核心结论是 [[Spec]] 从 Purpose（边界）→ Requirement（行为）→ Scenario（实例）层层收窄。**写时自顶向下，自检时自底向上。**
 
+![[Pasted image 20261225121126.png|448]]
+
 **Purpose 的 3 个要素**：管什么（用户认证与会话管理）／有哪些子功能（注册、登录、密码修改、会话管理等）／**不管什么**（不包括第三方登录和 OAuth——这是划边界）。
 
 > [!tip] 边界判定法
@@ -811,15 +814,18 @@ $ openspec update                                # 命令不被识别时刷新 s
 
 **Requirement 的 4 条规则**
 
-| 规则 | 内容 | 判定方法 |
-|---|---|---|
-| 一 | 使用 [[RFC 2119]] 关键词表达强制强度 | 不要混用 SHALL 与 SHOULD；"系统 SHALL 验证邮箱，系统 SHOULD 发送欢迎邮件"强制性不同，**拆成两个 Requirement** |
-| 二 | 足够具体，可以判断是否实现 | — |
-| 三 | 只描述行为，不描述实现 | 测试：换技术栈重写后这条 Requirement 还要改吗？要改＝写了实现细节 |
-| 四 | 一个 Requirement 只描述一件事 | — |
+| 规则  | 内容                        | 判定方法                                                                           |
+| --- | ------------------------- | ------------------------------------------------------------------------------ |
+| 一   | 使用 [[RFC 2119]] 关键词表达强制强度 | 不要混用 SHALL 与 SHOULD；"系统 SHALL 验证邮箱，系统 SHOULD 发送欢迎邮件"强制性不同，**拆成两个 Requirement** |
+| 二   | 足够具体，可以判断是否实现             | —                                                                              |
+| 三   | 只描述行为，不描述实现               | 测试：换技术栈重写后这条 Requirement 还要改吗？要改＝写了实现细节                                        |
+| 四   | 一个 Requirement 只描述一件事     | —                                                                              |
+
 
 > [!info] 建议复习原书图表：第 62 页 - 表 4-1 RFC 2119 关键词及其含义
 > 该表为图片，语料无文字层；正文 p62 与 p96 明确的关键词为 SHALL / MUST / SHOULD / MAY。下表按 RFC 2119 标准语义还原，复习以原书表述为准。
+
+![[Pasted image 20261225121329.png|752]]
 
 | 关键词 | 强度 | 含义 |
 |---|---|---|
@@ -862,6 +868,9 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 66–67 页 - 用户注册 3 层覆盖 Scenario 清单
 > 这两页为纯截图，语料无文字层；上下文是把上面 6 个 Scenario 展开成 GIVEN/WHEN/THEN。核心结论：**6 个 Scenario 覆盖"正常使用 / 各种出错 / 攻击尝试 / 极限输入"即可判定注册功能可靠**。
 
+![[Pasted image 20261225121605.png]]
+![[Pasted image 20261225121614.png]]
+
 **5 个常见错误及修正**
 
 | 错误 | 表现 | 修正 |
@@ -899,6 +908,13 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 72–74 页 - ADDED / MODIFIED / REMOVED 三种 Delta 操作代码清单
 > 这三页为纯代码截图，语料无文字层；上下文分别是追加需求、替换需求（含完整 Requirement 与 2 个 Scenario）、删除需求。核心结论：**MODIFIED 是完整替换操作，REMOVED 要写清原因与迁移方案**。
 
+![[Pasted image 20261225121815.png]]
+
+
+![[Pasted image 20261225121904.png]]
+
+![[Pasted image 20261225121913.png]]
+
 **Delta Spec 的归档合并过程**
 
 - 执行 [[opsx:archive]] 时触发合并。
@@ -906,6 +922,8 @@ $ openspec update                                # 命令不被识别时刷新 s
 
 > [!info] 建议复习原书图表：第 75 页 - Delta Spec 归档合并流程图
 > 该页为流程图截图，语料无文字层；核心结论：**按名称匹配是 Delta 机制的命门，Requirement 命名一旦改动，合并就会"新增而非修改"**。
+
+![[Pasted image 20261225122017.png]]
 
 **动手：创建 `add-dark-mode`（练习 MODIFIED）**：为 Team KB 加暗色模式，不涉及新 API 或数据结构，纯 UI 行为调整。`openspec/changes/add-dark-mode/` 下生成 4 个 Artifact：`proposal.md`（变更意图与范围）、`specs/ui/spec.md`（**ADDED + MODIFIED + REMOVED 三种操作齐备**）、`design.md`（技术方案与决策）、`tasks.md`（6 个执行任务）。创建后可用 `/opsx:apply add-dark-mode` 继续实现。
 
