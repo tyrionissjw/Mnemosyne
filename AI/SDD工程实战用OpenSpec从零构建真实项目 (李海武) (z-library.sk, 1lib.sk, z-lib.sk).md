@@ -952,19 +952,21 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 83 页 - 图 4-4 Lite Spec 与 Full Spec 选择决策树
 > 该图为图片，语料无文字层；核心结论：**决策树按"风险/跨系统/合规/模糊度"分流，默认起点是 Lite**。
 
+![[Pasted image 20261226212554.png|466]]
+
 #### 4.6 动手：为 Team KB 创建用户认证功能 Spec（p84）
 
 **六步流程**
 
-| 步骤 | 操作 | 要点 |
-|---|---|---|
-| 0 环境确认 | 处于 Team KB 项目目录，[[OpenSpec]] 已初始化 | — |
-| 1 创建 Change | 用 **Expanded Workflow** 逐步创建 Artifact | 便于在每步之间审视内容 |
-| 2 创建 Proposal | AI 创建 `proposal.md`，可能问答明确需求 | 打开 `openspec/changes/add-user-auth/proposal.md` 查看 |
-| 3 **手动创建 Spec（核心）** | **不用 `/opsx:continue` 代劳**，自己在 `specs/auth/` 下写 `spec.md` | 先写 Purpose 和 ADDED 标记 |
-| 4 检查 Spec | 用 4.3 自检表逐条核对 | 见下方清单 |
-| 5 验证 | `openspec validate` | **只检查结构**（Scenario 标题层级、文件是否存在），不检查内容质量 |
-| 6 实施 | `/opsx:apply add-user-auth` | AI 逐项实现 |
+| 步骤                  | 操作                                                        | 要点                                                                                                                                     |
+| ------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 环境确认              | 处于 Team KB 项目目录，[[OpenSpec]] 已初始化                         | —                                                                                                                                      |
+| 1 创建 Change         | 用 **Expanded Workflow** 逐步创建 Artifact                     | 便于在每步之间审视内容<br>![[Pasted image 20261226213055.png]]<br>                                                                                |
+| 2 创建 Proposal       | AI 创建 `proposal.md`，可能问答明确需求                              | 打开 `openspec/changes/add-user-auth/proposal.md` 查看<br>![[Pasted image 20261226213118.png]]<br><br>![[Pasted image 20261226213042.png]] |
+| 3 **手动创建 Spec（核心）** | **不用 `/opsx:continue` 代劳**，自己在 `specs/auth/` 下写 `spec.md` | 先写 Purpose 和 ADDED 标记<br><br>![[Pasted image 20261226213135.png]]<br>![[Pasted image 20261226213150.png]]<br>                          |
+| 4 检查 Spec           | 用 4.3 自检表逐条核对                                             | 见下方清单                                                                                                                                  |
+| 5 验证                | `openspec validate`                                       | **只检查结构**（Scenario 标题层级、文件是否存在），不检查内容质量<br>![[Pasted image 20261226213500.png]]                                                        |
+| 6 实施                | `/opsx:apply add-user-auth`                               | AI 逐项实现<br>![[Pasted image 20261226213519.png]]                                                                                        |
 
 **两个 Requirement 的 Scenario 设计**
 
@@ -977,20 +979,25 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 86–90 页 - 逐步构建 spec.md 的代码截图
 > 这几页为纯代码截图，语料无文字层；上下文是逐段写入 Purpose、ADDED、两个 Requirement 及其 GIVEN/WHEN/THEN。核心结论：**先列场景再落笔，错误码与安全约束必须写进 THEN**。
 
+![[Pasted image 20261226213214.png]]
+![[Pasted image 20261226213225.png]]
+
+![[Pasted image 20261226213438.png]]
+
 > [!info] 建议复习原书图表：第 92–93 页 - 图 4-5 用户注册页面 / 图 4-6 用户登录页面 / 图 4-7 用户登录后首页
 > 这几页为实施后的运行效果截图，语料无文字层；上下文是 `/opsx:apply add-user-auth` 完成后的界面，无需记忆图表细节。
 
 #### 4.7 写好 Spec 的 7 个习惯（p93）
 
-| # | 习惯 | 关键做法 |
-|---|---|---|
-| 1 | 先写 Scenario，再归纳 Requirement | 直接写 Requirement 无从下手时，先想几个具体 Scenario 再反推 |
-| 2 | 把 Scenario 当作 6 个月后的测试用例 | 自问：新开发者仅凭 Scenario 能否写出对应测试？不能就补细节 |
-| 3 | 异常路径至少占 Scenario 总数的 **30%** | 统计占比，不足说明对真实世界覆盖不够 |
-| 4 | 用具体的值，拒绝笼统描述 | 见原文表 4-3 对比 |
-| 5 | Spec 是活文档，实现中随时更新 | 发现遗漏直接打开 [[Delta Spec]] 补上，不必等"下个版本/Change"——这就是 [[Fluid Workflow]] |
-| 6 | 给复杂功能画状态机 | Scenario 超过 **10 个**建议画状态机（可放 `design.md`），用于发现遗漏 |
-| 7 | Spec 审查胜过 Spec 编写 | 邀请产品经理确认业务逻辑、测试工程师补异常场景、另一开发者查技术可行性 |
+| #   | 习惯                           | 关键做法                                                                                               |
+| --- | ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1   | 先写 Scenario，再归纳 Requirement  | 直接写 Requirement 无从下手时，先想几个具体 Scenario 再反推                                                          |
+| 2   | 把 Scenario 当作 6 个月后的测试用例     | 自问：新开发者仅凭 Scenario 能否写出对应测试？不能就补细节                                                                 |
+| 3   | 异常路径至少占 Scenario 总数的 **30%** | 统计占比，不足说明对真实世界覆盖不够                                                                                 |
+| 4   | 用具体的值，拒绝笼统描述                 | 见原文表 4-3 对比<br>![[Pasted image 20261226213900.png]]<br>                                            |
+| 5   | Spec 是活文档，实现中随时更新            | 发现遗漏直接打开 [[Delta Spec]] 补上，不必等"下个版本/Change"——这就是 [[Fluid Workflow]]                                |
+| 6   | 给复杂功能画状态机                    | Scenario 超过 **10 个**建议画状态机（可放 `design.md`），用于发现遗漏<br>![[Pasted image 20261226214047.png\|422]]<br> |
+| 7   | Spec 审查胜过 Spec 编写            | 邀请产品经理确认业务逻辑、测试工程师补异常场景、另一开发者查技术可行性                                                                |
 
 > [!info] 建议复习原书图表：第 93 页 - 表 4-3 笼统描述与具体描述的对比
 > 该表为图片，语料无文字层；核心结论与 4.1 一致：**用具体值（数值、状态码、错误码）替换"体验好""相关"等笼统形容词**。
@@ -1052,6 +1059,8 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 98–99 页 - 图 5-1 是否需要 Design 的决策框架 / 表 5-1 决策参考
 > 这两页为图片，语料无文字层；核心结论：**按"复杂度/多模块/新依赖/架构决策"判断是否写 Design，简单 Change 不必写**。
 
+![[Pasted image 20261226214427.png]]
+
 > [!warning] 不写 Design ≠ 不做设计
 > 简单设计可写入 `proposal.md` 的 **Approach 一节**（2～3 句话描述思路），或写在 `tasks.md` 的注释中。**关键在于复杂决策必须被记录下来——无论记在哪里。**
 
@@ -1066,6 +1075,8 @@ $ openspec update                                # 命令不被识别时刷新 s
 | Decisions | 怎么做（最核心） | 每个决策统一格式：**选了什么、为什么、还考虑过哪些方案** |
 | Data Flow | 怎么做（多模块时） | 建议附数据流图，**ASCII 图已足够清晰**，不需要 UML 工具 |
 | Risks / Trade-offs | 风险 | **没有完美方案，只有权衡**；技术债务在此记录，而非留在开发者脑子里 |
+![[Pasted image 20261226214656.png]]
+![[Pasted image 20261226214704.png]]
 
 > [!tip] 决策记录的经验法则
 > 假设 6 个月后新同事质疑"为什么用 bcryptjs 而不是 argon2"——你的 Design 就是给他的回答。每个 Decision 都要写清"选了哪个、为什么、还考虑过什么"。
@@ -1073,8 +1084,16 @@ $ openspec update                                # 命令不被识别时刷新 s
 > [!info] 建议复习原书图表：第 101–104 页 - 完整决策记录示例
 > 这几页为纯截图，语料无文字层；上下文是展示一条包含"选择/理由/替代方案"的完整 Decision 记录。核心结论：**Decision 必须记录被否决的替代方案，否则 6 个月后无人能解释选择**。
 
+![[Pasted image 20261226214956.png]]
+![[Pasted image 20261226215012.png]]
+![[Pasted image 20261226215020.png]]
+
+
+
 > [!info] 建议复习原书图表：第 105 页 - 创建文章的数据流图（ASCII 图）
 > 该图为截图，语料无文字层；核心结论：**多模块 Change 用一张 ASCII 数据流图即可讲清数据如何在模块间流动，无需 UML 工具**。
+
+![[Pasted image 20261226215148.png]]
 
 > [!warning] 表述差异
 > 正文说 Design "回答 4 个问题"，本章小结说"5 个要素"——并不矛盾：4 个问题（背景/目标/怎么做/风险）对应 5 个要素（Goals 与 Non-Goals 合为一节，Data Flow 并入"怎么做"）。复习按 **5 个要素**记忆。
