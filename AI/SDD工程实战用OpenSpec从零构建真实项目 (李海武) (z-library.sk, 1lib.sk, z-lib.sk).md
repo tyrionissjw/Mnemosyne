@@ -1117,25 +1117,27 @@ Design 是战略，`tasks.md` 是战术——把设计方案拆解为可逐一�
 
 **任务排序 3 原则**
 
-| 原则 | 理由 |
-|---|---|
-| 依赖在前，被依赖在后 | — |
-| 后端在前，前端在后 | 前端依赖后端 API；后端未完成前端无法调用，避免 `/opsx:apply` 因"后端尚未完成"阻塞 |
-| 核心路径在前，边缘功能在后 | 先让功能能用，再让它好用、安全、完善 |
+| 原则            | 理由                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| 依赖在前，被依赖在后    | —<br>![[Pasted image 20261228082716.png]]                                                   |
+| 后端在前，前端在后     | 前端依赖后端 API；后端未完成前端无法调用，避免 `/opsx:apply` 因"后端尚未完成"阻塞<br>![[Pasted image 20261228082727.png]] |
+| 核心路径在前，边缘功能在后 | 先让功能能用，再让它好用、安全、完善<br>![[Pasted image 20261228082736.png]]                                  |
 
 > [!info] 建议复习原书图表：第 108–110 页 - Team KB 文章 CRUD 完整执行清单
 > 这几页为纯截图，语料无文字层；核心结论：**依赖链 1.x→2.x→3.x→4/5/6.x→7.x，每任务可独立验证、对 AI 友好（含文件路径、API 路径、关键需求）、对人友好（可看进度）**。
 
+![[Pasted image 20261228082809.png]]
+![[Pasted image 20261228082816.png|563]]
 #### 5.4 Fast-Forward 模式与 Continue 模式的选择（p111）
 
 OpenSpec 提供两种 Artifact 创建模式。
 
-| 维度 | [[Fast-Forward]]（`/opsx:ff`） | Continue（`/opsx:continue`） |
-|---|---|---|
-| 生成方式 | 一键全生成 4 个 Artifact | 逐步生成，每步之间可审视 |
-| 适用 | 需求清晰、技术方案明确（如 add-article-crud：REST API + React 组件） | 需要逐步审查的复杂场景（如 add-user-auth 手动写 Spec） |
-| 典型用法 | `/opsx:ff add-article-crud` | `/opsx:new` + `/opsx:continue` |
-| 切换 | **可随时切换**：ff 生成后审查发现 Design 有问题，直接手改 `design.md`，效果与 continue 一样 | 同左 |
+| 维度   | [[Fast-Forward]]（`/opsx:ff`）                                            | Continue（`/opsx:continue`）                                                 |
+| ---- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 生成方式 | 一键全生成 4 个 Artifact                                                      | 逐步生成，每步之间可审视                                                               |
+| 适用   | 需求清晰、技术方案明确（如 add-article-crud：REST API + React 组件）                     | 需要逐步审查的复杂场景（如 add-user-auth 手动写 Spec）                                      |
+| 典型用法 | `/opsx:ff add-article-crud`<br><br>![[Pasted image 20261228083557.png]] | `/opsx:new` + `/opsx:continue`<br><br>![[Pasted image 20261228083606.png]] |
+| 切换   | **可随时切换**：ff 生成后审查发现 Design 有问题，直接手改 `design.md`，效果与 continue 一样        | 同左                                                                         |
 
 > [!note] 不要陷入"选择困难"
 > 两个模式之间**可以随时切换**。手动编辑 Artifact 与用 `/opsx:continue` 生成，最终效果相同。
@@ -1143,17 +1145,19 @@ OpenSpec 提供两种 Artifact 创建模式。
 > [!info] 建议复习原书图表：第 111 页 - 表 5-2 Fast-Forward 模式与 Continue 模式的对比
 > 该表为图片，语料无文字层；上表由正文 p111–112 还原，核心结论：**按"是否需要逐步审查"选择，且两者可自由切换**。
 
+![[Pasted image 20261228083620.png]]
+
 #### 5.5 动手：为 Team KB 设计文章 CRUD 功能（p112）
 
 **5 步流程**
 
-| 步骤 | 操作 | 要点 |
-|---|---|---|
-| 1 创建 Change | 用 [[Fast-Forward]]：`/opsx:ff` | REST API + React 组件，方案清晰；一次性生成 4 个 Artifact |
-| 2 审查完善 Design | 打开 `openspec/changes/add-article-crud/design.md` | AI 依据 `config.yaml` 上下文生成，需人工补强 |
-| 3 审查完善 Tasks | 打开 `tasks.md` | 检查粒度、排序、格式 |
-| 4 验证 | 执行验证命令检查结构 | — |
-| 5 实施 | `/opsx:apply add-article-crud` | AI 按 `tasks.md` 逐项实现 |
+| 步骤            | 操作                                               | 要点                                          |
+| ------------- | ------------------------------------------------ | ------------------------------------------- |
+| 1 创建 Change   | 用 [[Fast-Forward]]：`/opsx:ff`                    | REST API + React 组件，方案清晰；一次性生成 4 个 Artifact |
+| 2 审查完善 Design | 打开 `openspec/changes/add-article-crud/design.md` | AI 依据 `config.yaml` 上下文生成，需人工补强             |
+| 3 审查完善 Tasks  | 打开 `tasks.md`                                    | 检查粒度、排序、格式                                  |
+| 4 验证          | 执行验证命令检查结构                                       | —                                           |
+| 5 实施          | `/opsx:apply add-article-crud`                   | AI 按 `tasks.md` 逐项实现                        |
 
 **4 个 Artifact 的实际内容**：`proposal.md`（为什么做、做什么）；`specs/articles/spec.md`（**4 Requirement / 10 Scenario**）；`design.md`（技术方案与决策）；`tasks.md`（**20 个执行任务**）。业务规则："用户可编辑草稿，已发布文章须先撤回。"
 
