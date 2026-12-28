@@ -1914,6 +1914,7 @@ OPSX 工作流由 3 层组件构成（图 10-1，p210）：
 | Schema + 模板 | **数据** | 团队可定制 |
 | CLI | **引擎** | 标准化逻辑 |
 | Skill | **AI 接口** | 桥接数据与 AI |
+![[Pasted image 20261228115947.png|513]]
 
 > [!note] 设计原则（p209）
 > Schema 和模板是数据（团队可定制），CLI 是引擎（标准化逻辑），Skill 是 AI 接口（桥接数据与 AI）。
@@ -1924,7 +1925,7 @@ OPSX 工作流由 3 层组件构成（图 10-1，p210）：
 #### 10.2 依赖图引擎（p210）
 
 CLI 读取 Schema 后构建 **DAG（有向无环图）**，做拓扑排序与状态判定（p211）。
-
+![[Pasted image 20261228120111.png|444]]
 > [!note] 拓扑排序结论（p211）
 > 同一深度的 Artifact 可按任意顺序创建；`specs` 与 `design` 深度都是 1，谁先谁后不影响最终结果。
 
@@ -1941,30 +1942,42 @@ CLI 读取 Schema 后构建 **DAG（有向无环图）**，做拓扑排序与状
 - `applyRequires: ["tasks"]` 是 apply 阶段前置条件——任务必须全部完成才能开始实现；
 - `missingDeps` 精确告诉 AI 还缺哪些依赖。
 
+
+
 > [!info] 建议复习原书图表：第 211 页 - 三态状态机与 DAG 示意
 > 该页为图表截图，语料无文字层；上下文是 CLI 如何由 `requires` + 文件存在性推导 Artifact 三态。
+
+![[Pasted image 20261228120201.png|496]]
 
 > [!info] 建议复习原书图表：第 210 页 - Schema 中的依赖声明
 > 该页为操作截图，语料无文字层；上下文是 `requires` 字段在 `schema.yaml` 中的具体写法。
 
+![[Pasted image 20261228120254.png|490]]
 #### 10.3 Skill 指令机制（p212）
 
 > [!abstract] OPSX vs Legacy（p213 原文注）
 > OPSX（OpenSpec Execution）是新一代架构代号。**Legacy 把工作流逻辑硬编码在 TypeScript 源码中；OPSX 把逻辑抽离为可编辑的 Schema 和 Skill 文件。** 二者是同一工具的两个架构阶段。
+
+![[Pasted image 20261228121012.png|468]]
 
 为什么 Skill 用 Markdown 而非硬编码（p213）：把"指令"从代码变为可编辑数据，团队可像管理代码一样管理流程。
 
 > [!info] 建议复习原书图表：第 212-213 页 - 以 propose 为例的 Skill 文件 / OPSX 关键改进
 > 该页为操作截图，语料无文字层；上下文是展示 SKILL.md 如何用 Markdown 描述 AI 执行步骤。
 
+![[Pasted image 20261228120419.png|488]]
+
+
 > [!info] 建议复习原书图表：第 214 页 - 指令注入机制流程
 > 该页为流程图截图，语料无文字层；上下文是 AI 执行 `/opsx:propose` 时 Skill 指令如何被注入。
 
+![[Pasted image 20261228121027.png|476]]
 #### 10.4 Skill 与 Command 的双轨制（p214）
 
 > [!note] 核心区分（p214、p223）
 > **Command 文件定义用户命令**（入口），**Skill 文件定义 AI 行为**（执行逻辑）。二者双轨并行。
 
+![[Pasted image 20261228121223.png|486]]
 协作方式 4 步（p215）：
 1. 用户输入 `/opsx:propose add-dark-mode`；
 2. Claude Code 匹配 `commands/opsx/propose.md` → 识别为有效命令；
