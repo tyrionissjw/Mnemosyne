@@ -1,7 +1,5 @@
-# Obsidian machine-specific workspace state (contains recently opened files)
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache/
+# Obsidian local config (plugins, UI state, recently opened files)
+.obsidian/
 .trash/
 
 # OS clutter
