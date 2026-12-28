@@ -66,18 +66,18 @@ rating: 核心必复习
 > [!info] 原书目录与 MEAP 覆盖范围
 > PDF 第 5 页 `brief contents` 共列 **10 章**，本 MEAP V03 仅收录 **第 1–6 章**；第 7–10 章未在本文件中出现。
 
-| 序号 | 原书章名 | 本 MEAP 是否收录 |
-|---|---|---|
-| 1 | Introduction to Intent-Driven Development | ✅ p6–27 |
-| 2 | Writing Your First Specification | ✅ p28–68 |
-| 3 | Keeping Specs Alive | ✅ p69–98 |
-| 4 | Collaborating Across Product, Architecture, and Engineering | ✅ p99–134 |
-| 5 | Integrating SDD with your existing workflow | ✅ p135–181 |
-| 6 | The Intent Harness as a deliverable: engineering for reuse | ✅ p182–212 |
-| 7 | Brownfield SDD — Working with Existing Codebases | ❌ 未收录 |
-| 8 | Spec-Driven Rewrites | ❌ 未收录 |
-| 9 | SDD as an Organizational Capability | ❌ 未收录 |
-| 10 | Becoming an Intent-Native Organization | ❌ 未收录 |
+| 序号  | 原书章名                                                        | 本 MEAP 是否收录 |
+| --- | ----------------------------------------------------------- | ----------- |
+| 1   | Introduction to Intent-Driven Development                   | ✅ p6–27     |
+| 2   | Writing Your First Specification                            | ✅ p28–68    |
+| 3   | Keeping Specs Alive                                         | ✅ p69–98    |
+| 4   | Collaborating Across Product, Architecture, and Engineering | ✅ p99–134   |
+| 5   | Integrating SDD with your existing workflow                 | ✅ p135–181  |
+| 6   | The Intent Harness as a deliverable: engineering for reuse  | ✅ p182–212  |
+| 7   | Brownfield SDD — Working with Existing Codebases            | ❌ 未收录       |
+| 8   | Spec-Driven Rewrites                                        | ❌ 未收录       |
+| 9   | SDD as an Organizational Capability                         | ❌ 未收录       |
+| 10  | Becoming an Intent-Native Organization                      | ❌ 未收录       |
 
 > [!warning] 原文抽取瑕疵
 > PDF 文本层在 `brief contents` 出现 `ﬁ/ﬂ` 连字抽取异常（连字字符被替换为 C1 控制字符，如 `Speci…cation`、`work…ow`、`Brown…eld`），笔记按正确拼写（Specification / workflow / Brownfield）书写，不影响语义。

@@ -29,7 +29,7 @@
   "gitServerPasswordSecret": "",
   "refreshSourceControl": true,
   "basePath": "",
-  "differentIntervalCommitAndPush": false,
+  "differentIntervalCommitAndPush": true,
   "changedFilesInStatusBar": false,
   "limitToVault": true,
   "showedMobileNotice": true,
