@@ -6,7 +6,7 @@ Mnemosyne（记忆女神）是一个基于 Obsidian 的个人技术知识库，�
 
 ## 整体概览
 
-- **规模**：20 个主题目录 + 1 个枢纽目录 + 1 个图片资源目录；共 720 篇内容 Markdown 笔记（不含本 README，约 5,503 万字符）、424 张 PNG 图片（约 52 MB）。统计时间：2026-12-28。
+- **规模**：20 个主题目录 + 1 个枢纽目录 + 1 个图片资源目录；共 721 篇内容 Markdown 笔记（不含本 README，约 5,524 万字符）、424 张 PNG 图片（约 52 MB）。统计时间：2026-12-28。
 - **内容主线**：Java 后端与 Spring 生态、计算机基础（设计模式 / 数据结构与算法）、编程语言、数据库、测试、分布式与软件架构、大数据与云原生、运维与可观测性、前端，以及 AI / LLM / Agent 工程。
 - **组织方式**：
   - 每个主题目录对应一个知识领域，目录内按书籍、技术或课程拆成单篇笔记；
@@ -37,7 +37,7 @@ Mnemosyne（记忆女神）是一个基于 Obsidian 的个人技术知识库，�
 | `数据库` | 4 | MySQL、Oracle |
 | `运维` | 19 | DevOps、可观测性（OpenTelemetry 等）、Nginx |
 | `综合` | 12 | 面试、Java 编程题、重构、正则、敏捷与项目管理 |
-| `AI` | 84 | LLM、RAG、Agent、Harness、MCP、Claude Code、SDD、AI 工程、机器学习系统、推理工程 |
+| `AI` | 85 | LLM、RAG、Agent、Harness、MCP、Claude Code、SDD、AI 工程、机器学习系统、推理工程 |
 | `assets` | 424 图 | 笔记引用的图片资源 |
 
 ## 各目录内容
@@ -179,7 +179,7 @@ Java 后端知识体系的主干：
 - **敏捷与测试**：Kanban and Scrum、Scrum and XP from the Trenches、xUnit 测试模式。
 - 另有两篇短笔记：`2026-09-20.md`、`未命名.md`。
 
-### AI（82 篇）
+### AI（85 篇）
 
 仓库中增长最快的专题，覆盖从大模型原理到 Agent 工程的完整链路：
 
@@ -187,7 +187,7 @@ Java 后端知识体系的主干：
 - **RAG 与 LLM 应用**：《从零开始构建企业级 RAG 系统》、Hands-On RAG for Production、building-neo4j-powered-applications-with-llms（GraphRAG）、LangChain、Mastering LangChain、Mastering Spring AI、LLM Powered Autonomous Agents 等。
 - **Agent 与设计模式**：agentic-design-patterns、AI Agents in Action、Building Agentic AI Systems、An Illustrated Guide to AI Agents、AI Agents: The Definitive Guide、AI Agents and Applications（MEAP V08 与正式版）、agentic_ai_guide 等。
 - **Agent 工程 / Harness / 协议**：Anthropic Agent 工程实践合集（7 篇官方文章）、Harness Engineering 系列（Harness Engineering: Leveraging Codex、Harness Engineering Claude Code 设计指南、harness_engineering_guide、Claude Code 和 Codex 的 Harness 设计哲学）、context_engineering_guide、ai_security_guide、MCP 规范（2026-07-28 离线版）与 MCP 开发者指南、AGENTS、Using PLANS.md 等。
-- **Spec-Driven 与 AI SDLC**：SDD 工程实战（OpenSpec）、Spec-Driven AI Engineering、Spec-Driven Development（Simon Martinelli）、Spec-Driven Development for Legacy Code、The AI-Enabled SDLC、The AI-Native SDLC Playbook、The New SDLC with Vibe Coding、The AI SDLC Transformation Playbook（Atlassian）、Beyond Vibe Coding、AI-Assisted Programming、AI Is Forcing Us To Write Good Code 等。
+- **Spec-Driven 与 AI SDLC**：SDD 工程实战（OpenSpec）、Spec-Driven AI Engineering、Spec-Driven Development（Simon Martinelli）、Spec-Driven Development for Legacy Code、Spec-Driven Development: Engineering with intent（MEAP V03，Hari Krishnan）、The AI-Enabled SDLC、The AI-Native SDLC Playbook、The New SDLC with Vibe Coding、The AI SDLC Transformation Playbook（Atlassian）、Beyond Vibe Coding、AI-Assisted Programming、AI Is Forcing Us To Write Good Code 等。
 - **专栏与实战子目录**：`Claude Code 工程化实践`（5 篇）、`Claude Code 企业级老项目改造实战`（3 篇）、`Claude Code 企业级全链路开发实战`（3 篇）、`从 0 开始构建 Agent Harness`（2 篇）、`OpenClaw核心原理实战`（1 篇）、`高性能计算`（CUDA 1 篇）、`机器学习`（5 篇：机器学习实战、TensorFlow、Google ML 等）、`resources`（5 篇：AGENTS、Claude Code 最佳实践、Anthropic《Building Effective AI Agents》、spec-kit SDD 文档等）。
 
 ### assets（424 张图片）

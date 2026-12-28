@@ -1151,13 +1151,13 @@ OpenSpec 提供两种 Artifact 创建模式。
 
 **5 步流程**
 
-| 步骤            | 操作                                               | 要点                                          |
-| ------------- | ------------------------------------------------ | ------------------------------------------- |
-| 1 创建 Change   | 用 [[Fast-Forward]]：`/opsx:ff`                    | REST API + React 组件，方案清晰；一次性生成 4 个 Artifact |
-| 2 审查完善 Design | 打开 `openspec/changes/add-article-crud/design.md` | AI 依据 `config.yaml` 上下文生成，需人工补强             |
-| 3 审查完善 Tasks  | 打开 `tasks.md`                                    | 检查粒度、排序、格式                                  |
-| 4 验证          | 执行验证命令检查结构                                       | —                                           |
-| 5 实施          | `/opsx:apply add-article-crud`                   | AI 按 `tasks.md` 逐项实现                        |
+| 步骤            | 操作                                               | 要点                                          |     |
+| ------------- | ------------------------------------------------ | ------------------------------------------- | --- |
+| 1 创建 Change   | 用 [[Fast-Forward]]：`/opsx:ff`                    | REST API + React 组件，方案清晰；一次性生成 4 个 Artifact |     |
+| 2 审查完善 Design | 打开 `openspec/changes/add-article-crud/design.md` | AI 依据 `config.yaml` 上下文生成，需人工补强             |     |
+| 3 审查完善 Tasks  | 打开 `tasks.md`                                    | 检查粒度、排序、格式                                  |     |
+| 4 验证          | 执行验证命令检查结构                                       | —                                           |     |
+| 5 实施          | `/opsx:apply add-article-crud`                   | AI 按 `tasks.md` 逐项实现                        |     |
 
 **4 个 Artifact 的实际内容**：`proposal.md`（为什么做、做什么）；`specs/articles/spec.md`（**4 Requirement / 10 Scenario**）；`design.md`（技术方案与决策）；`tasks.md`（**20 个执行任务**）。业务规则："用户可编辑草稿，已发布文章须先撤回。"
 
@@ -1181,11 +1181,11 @@ OpenSpec 提供两种 Artifact 创建模式。
 
 #### 5.6 Design 的常见反模式（p123）
 
-| 反模式 | 表现 | 修正 |
-|---|---|---|
-| 一 | Design 变成"**操作手册**" | 操作步骤是 `tasks.md` 的内容；Design 只关注**决策和结构** |
-| 二 | **过度设计** | 记住 [[YAGNI]]（"You Ain't Gonna Need It"）；复杂度与实际需求匹配——3 人团队单体应用不需要微服务架构 |
-| 三 | 没有写"**为什么**" | 每个决策必须写明理由，否则 6 个月后无人理解 |
+| 反模式 | 表现                  | 修正                                                                               |
+| --- | ------------------- | -------------------------------------------------------------------------------- |
+| 一   | Design 变成"**操作手册**" | 操作步骤是 `tasks.md` 的内容；Design 只关注**决策和结构**<br>![[Pasted image 20261228102734.png]] |
+| 二   | **过度设计**            | 记住 [[YAGNI]]（"You Ain't Gonna Need It"）；复杂度与实际需求匹配——3 人团队单体应用不需要微服务架构            |
+| 三   | 没有写"**为什么**"        | 每个决策必须写明理由，否则 6 个月后无人理解                                                          |
 
 #### 5.7 实战技巧：Artifact 迭代的节奏（p124）
 
