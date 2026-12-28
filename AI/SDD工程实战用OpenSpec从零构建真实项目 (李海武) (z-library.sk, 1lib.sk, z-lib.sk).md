@@ -2060,6 +2060,8 @@ Skill 开篇声明：`This is a stance, not a workflow. There are no fixed steps
 > [!info] 建议复习原书图表：第 219 页 - 表 10-2 3 个核心 Skill 执行逻辑对比
 > 该表为操作截图，语料无文字层；以上对比按 p215-219 正文重述，原表精确条目请对照原书。
 
+![[Pasted image 20261228122452.png|578]]
+
 #### 10.6 从 Legacy 到 OPSX 的演进（p220）
 
 | 维度 | Legacy | OPSX |
@@ -2074,6 +2076,7 @@ Skill 开篇声明：`This is a stance, not a workflow. There are no fixed steps
 > [!info] 建议复习原书图表：第 220 页 - 表 10-3 Legacy 与 OPSX 架构演进对比
 > 该表为操作截图，语料无文字层；核心结论与上表一致：指令外置。
 
+![[Pasted image 20261228122514.png|523]]
 #### 10.7 源码文件系统布局（p220）
 
 以下模块摘自官方仓库 `ARCHITECTURE.md`（p220-222）：
