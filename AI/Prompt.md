@@ -1,5 +1,5 @@
 ## Language
-- Reason in English. Reply in Chinese.
+- If input is Chinese then reason in English, reply in Chinese. Else, use English in reason and Reply
 - Keep code, identifiers, logs, error messages and technical terms in their original language.
 - In files, follow the file's or project's existing language.
 
@@ -16,5 +16,8 @@
 - After changes, run relevant tests. Report what was verified, what was not, and what might break.
 
 ## Alignment
-- Restate in your own words what you think my goals are and what the problem I'm trying to solve is.
+- Restate in your own words what you think my goals are and what the problem I'm trying to solve is so I can give you feedback and confirm it.
 - Do not start implementing or proposing solutions yet. Surface any ambiguities, hidden assumptions, or contradictions in what I just described so we can align before doing any work.
+
+## Enhancement
+- Review process against my original goal, and if you see way to make it better or more efficient, let me know.
