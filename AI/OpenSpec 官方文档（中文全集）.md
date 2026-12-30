@@ -964,6 +964,8 @@ flowchart LR
 
 <a id="p-profiles"></a>
 
+![[Pasted image 20261230080625.png|520]]
+
 ### Profiles（工作流集合）
 
 Profile 是你对机器上要安装哪些 OpenSpec 工作流（即 AI 工具中的[技能](#h-setup-the-workflow-files-skills)）的偏好设置。默认 profile 是 `core`。增删工作流后，你的选择会保存为 `custom` profile。
@@ -981,6 +983,7 @@ Profile 是你对机器上要安装哪些 OpenSpec 工作流（即 AI 工具中�
 | [`update`](#h-skills-openspec-update-change) | 修订变更提案已有的规划产物 |
 | [`sync`](#h-skills-openspec-sync-specs) | 把变更提案的 spec 更新合并进 `specs/`，但不归档 |
 | [`archive`](#h-skills-openspec-archive-change) | 把已完成的变更提案移入归档 |
+
 
 每一项都链接到它的完整契约：参数、创建的内容、以及返回什么。
 
